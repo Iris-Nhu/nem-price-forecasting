@@ -1,0 +1,87 @@
+# ==========================================================
+# Data (managed by DVC)
+# ==========================================================
+
+# Local datasets
+data/
+
+# Trained models and serialized artifacts
+model_artifacts/
+
+# Generated outputs
+outputs/
+
+# Keep small example CSV files for documentation
+!reports/figures/
+!reports/figures/*.csv
+
+
+# ==========================================================
+# Credentials & Secrets
+# ==========================================================
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Google Cloud / API credentials
+service_account_key.json
+
+# Ignore all JSON credentials by default
+*.json
+
+# Allow configuration files
+!config/*.json
+!package.json
+
+
+# ==========================================================
+# Python
+# ==========================================================
+
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+*.egg-info/
+.eggs/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.ipynb_checkpoints/
+
+
+# ==========================================================
+# Virtual Environments
+# ==========================================================
+
+venv/
+.venv/
+env/
+
+
+# ==========================================================
+# IDE Settings
+# ==========================================================
+
+.vscode/
+.idea/
+
+
+# ==========================================================
+# Operating System
+# ==========================================================
+
+.DS_Store
+Thumbs.db
+
+
+# ==========================================================
+# Jupyter Notebook Outputs (optional)
+# ==========================================================
+
+*.nbconvert.ipynb

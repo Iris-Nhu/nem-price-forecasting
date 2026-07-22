@@ -1,0 +1,113 @@
+# ==========================================================
+# Project Configuration
+# ==========================================================
+
+project:
+  name: "nem-price-forecasting"
+  random_seed: 42
+
+
+# ==========================================================
+# Data Configuration
+# ==========================================================
+
+data:
+  raw_path: "data/raw"
+  interim_path: "data/interim"
+  processed_path: "data/processed"
+  external_path: "data/external"
+
+
+# ==========================================================
+# NEM Market Configuration
+# ==========================================================
+
+nem:
+  region: "NSW"
+
+  start_date: "2020-01-01"
+  end_date: "2025-12-31"
+
+  trading_interval_minutes: 30
+
+
+# ==========================================================
+# Weather Data Configuration
+# ==========================================================
+
+weather:
+  enabled: true
+
+  source:
+    provider: "BOM"
+
+  features:
+    - temperature
+    - rainfall
+    - humidity
+    - wind_speed
+
+
+# ==========================================================
+# Feature Engineering Configuration
+# ==========================================================
+
+features:
+
+  lag_features:
+    enabled: true
+    periods:
+      - 1
+      - 2
+      - 48
+      - 336
+
+  rolling_features:
+    enabled: true
+    windows:
+      - 24
+      - 48
+      - 336
+
+
+# ==========================================================
+# Model Configuration
+# ==========================================================
+
+model:
+
+  target_column: "RRP"
+
+  forecasting:
+    horizon: 48
+
+    algorithms:
+      - linear_regression
+      - random_forest
+      - xgboost
+
+
+# ==========================================================
+# Spike Detection Configuration
+# ==========================================================
+
+spike_detection:
+
+  enabled: true
+
+  threshold:
+    method: "quantile"
+    value: 0.95
+
+
+# ==========================================================
+# Logging Configuration
+# ==========================================================
+
+logging:
+
+  level: "INFO"
+
+  file:
+    enabled: true
+    path: "reports/logs/pipeline.log"
